@@ -43,6 +43,11 @@ header ul {
     padding: 25px 0;
 }
 
+.page-title h1 {
+    font-weight: 800;
+    font-size: 35pt;
+}
+
 /* Main Navigation */
 
 .main-nav {
@@ -117,10 +122,16 @@ header ul {
     text-decoration: underline;
 }
 
+/* Home Page */
+
+.home-page {
+    padding: 16px 32px;
+}
+
 /* Tickets Page */
 
 .tickets-page {
-    padding: 32px 32px;
+    padding: 16px 32px;
 }
 
 /* Filter Menu */
