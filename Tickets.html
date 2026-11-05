@@ -1,16 +1,76 @@
-<header>
-    <link rel="stylesheet" href="css.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-</header>
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+
+    <title>Tickets | Student Helpdesk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
 
 <body>
 
+    <header>
 
+        <div class="header-logo-container">
+            <img src="assets/keele_logo.jpg" alt="Keele University logo">
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a class="nav-button" href="index.html">HOME</a></li>
+                <li><a class="nav-button" href="tickets.html">MY TICKETS</a></li>
+                <li><a class="nav-button" href="help.html">HELP</a></li>
+                <li><a class="nav-button" href="about.html">ABOUT</a></li>
+            </ul>
+        </nav>
+
+        <div class="banner-container">
+            <img src="assets/focus_banner.jpg" alt="Our focus is you">
+        </div>
+
+        <nav class="utility-nav" aria-label="Accessibility and language">
+            <ul>
+                <li>
+                    <button class="utility-button" type="button">
+                        ACCESSIBILITY
+                    </button>
+                </li>
+                <li>
+                    <button class="utility-button" type="button">
+                        LANGUAGE
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main class="tickets-page">
+        <div class="page-title">
+            <h1>TICKETS</h1>
+        </div>
+
+        <div class="ticket-filter-container">
+            <button class="ticket-filter-button" type="button">
+                Open Tickets
+            </button>
+            <button class="ticket-filter-button" type="button">
+                Assigned to  me
+            </button>
+            <button class="ticket-filter-button" type="button">
+                Assigned to others
+            </button>
+            <button class="ticket-filter-button" type="button">
+                Unassigned
+            </button>
+        </div>
+    </main>
 
 </body>
-
-
-
-<footer>
-
-</footer>
+</html>

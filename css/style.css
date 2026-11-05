@@ -1,3 +1,5 @@
+/* Global Styling */
+
 * {
     padding: 0;
     margin: 0;
@@ -37,6 +39,10 @@ header ul {
     list-style: none;
 }
 
+.page-title {
+    padding: 25px 0;
+}
+
 /* Main Navigation */
 
 .main-nav {
@@ -53,6 +59,7 @@ header ul {
 
 .nav-button {
     display: block;
+    font-weight: 600;
 }
 
 /* Logo */
@@ -108,4 +115,28 @@ header ul {
 
 .utility-button:hover, .nav-button:hover {
     text-decoration: underline;
+}
+
+/* Tickets Page */
+
+.tickets-page {
+    padding: 32px 32px;
+}
+
+/* Filter Menu */
+
+.ticket-filter-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.ticket-filter-button {
+    background: none;
+    cursor: pointer;
+    border: none;
+    background-color: #578ae1;
+    padding: 10px 5px;
+    color: #fff;
+    border-radius: 4px;
 }
