@@ -145,11 +145,63 @@ header ul {
 .ticket-filter-button {
     background: none;
     cursor: pointer;
-    border: none;
+    border: 1px solid #222;
     background-color: #578ae1;
     padding: 10px 5px;
     color: #fff;
-    border-radius: 4px;
+    border-radius: 12px;
 }
 
 /* Tickets Table Styling */
+
+.ticket-list-container {
+    width: 100%;
+    margin: 32px 0;
+}
+
+.ticket-list-container {
+    text-align: center;
+    color: #fff;
+    border: 1px solid #222;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ticket-list {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.ticket-list th, .ticket-list td {
+    border-right: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.ticket-list th:last-child, .ticket-list td:last-child {
+    border-right: none;
+}
+
+.ticket-list tr:last-child td {
+    border-bottom: none;
+}
+
+.ticket-list th {
+    background: #578ae1;
+    padding: 6px 12px;
+    color: #fff;
+}
+
+.ticket-list tr {
+    color: #000;
+}
+
+.ticket-list tbody tr:nth-child(odd) {
+    background: #d0ecfa;
+}
+
+.ticket-list tbody tr:nth-child(even) {
+    background: #f3faff;
+}
