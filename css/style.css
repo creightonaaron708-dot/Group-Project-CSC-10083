@@ -128,6 +128,12 @@ header ul {
     padding: 16px 32px;
 }
 
+/* Login Page */
+
+.login-page {
+    padding: 16px 32px;
+}
+
 /* Tickets Page */
 
 .tickets-page {
@@ -204,4 +210,26 @@ header ul {
 
 .ticket-list tbody tr:nth-child(even) {
     background: #f3faff;
+}
+
+/* Help Page */
+
+.home-title {
+    color: #71706D;
+    text-align: left;
+    font-size: 24px;
+}
+
+.IT-text{
+    color: black;
+    font-size: 18px;
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.about-text{
+    color: black;
+    font-size: 18px;
+    text-align: left;
+    margin-bottom: 40px;
 }
