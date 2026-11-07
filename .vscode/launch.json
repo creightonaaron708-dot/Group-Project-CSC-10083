@@ -7,7 +7,7 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open help.html",
+            "name": "Open reply.html",
             "file": "c:\\Users\\Moonp\\OneDrive\\Documents\\group project github\\Group-Project-CSC-10083\\help.html"
         }
     ]
