@@ -220,6 +220,34 @@ header ul {
     margin-bottom: 100px;
 }
 
+.reply-box {
+    width: 400px;
+    height: 200px;
+    background-color: white;
+    border: 2px solid black;
+    width: 1000px;
+    height: 500px;
+    border-radius: 10px;
+    margin-left: 30px;
+    margin-top: 30px;
+}
+
+.reply-box2{
+    width: 400px;
+    height: 200px;
+    background-color: white;
+    border: 2px solid black;
+    width: 1000px;
+    height: 350px;
+    margin-left: 30px;
+    margin-top: 30px;
+}
+.attachments {
+    padding: 15px;
+    margin-top: 10px;
+    border-top: 1px solid #ccc;
+}
+
 
 
 
