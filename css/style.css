@@ -297,7 +297,7 @@ header ul {
     text-align: left;
     margin-bottom: 100px;
 }
-
+/* Reply box 1 Styling */
 .reply-box {
     width: 400px;
     height: 200px;
@@ -307,7 +307,7 @@ header ul {
     height: 500px;
     border-radius: 10px;
 }
-
+/* Reply box 2 Styling */
 .reply-box2 {
     width: 100%;
     max-width: 1000px;
@@ -318,13 +318,19 @@ header ul {
     margin-top: 30px;
     box-sizing: border-box;
 }
+
+/* quill editorStyling */
 #editor {
     height: 250px;
 }
+
+/* image/attachment styling */
 .attachments {
     padding: 15px;
     border-top: 1px solid #ccc;
 }
+
+/* reply page styling */
 .reply-page {
     padding: 30px;
     min-width: 0;
@@ -333,6 +339,7 @@ header ul {
     gap: 30px;
     padding: 30px;
 }
+/* showcase box styling */
 .showcase {
     background-color: white;
     text-align: center;
@@ -340,6 +347,7 @@ header ul {
     border: 2px solid black;
     height: 500px;
 }
+/* ticket status box styling */
 .ticket-status {
     background-color: white;
     border-radius: 10px;
@@ -349,6 +357,7 @@ header ul {
     text-align: center;
     ;
 }
+
 .right-column {
     display: flex;
     flex-direction: column;
