@@ -346,6 +346,7 @@ header ul {
     border: 2px solid black;
     height: 350px;
     padding-top: 30px;
+    text-align: center;
     ;
 }
 .right-column {
