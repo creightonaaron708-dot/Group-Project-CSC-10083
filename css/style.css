@@ -18,6 +18,10 @@ body {
     overflow-y: auto;
 }
 
+.required {
+    color: red;
+}
+
 /* Sidebar */
 
 header {
@@ -127,6 +131,80 @@ header ul {
 
 .home-page {
     padding: 16px 32px;
+}
+
+/* Login Page */
+
+.login-page {
+    padding: 16px 32px;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background: #f3f6fc;
+    border-radius: 12px;
+    border: 1px solid #d6dbe8;
+    box-shadow: 0 4px 12px rgba(35, 28, 59, 0.12);
+}
+
+.login-form h1 {
+    padding: 25px 0px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #231c3b;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #c9ced9;
+    border-radius: 6px;
+    font-size: 16px;
+    background: #fff;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #578ae1;
+    box-shadow: 0 0 0 2px rgba(87, 138, 225, 0.15);
+}
+
+.login-form button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: #231c3b;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.login-form button:hover {
+    background: #352b59;
 }
 
 /* Tickets Page */
