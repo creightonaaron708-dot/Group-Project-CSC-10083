@@ -46,6 +46,12 @@ header ul {
 
 .page-title {
     padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    border-bottom: 3px solid #231c3b;
+    margin-bottom: 50px;
 }
 
 .page-title h1 {
@@ -131,6 +137,46 @@ header ul {
 
 .home-page {
     padding: 16px 32px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+.login-btn {
+    background: #231c3b;
+    text-decoration: none;
+    color: white;
+    border-radius: 12px;
+    height: 100%;
+    width: 120px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 15px 10px 10px;
+    font-weight: 600;
+}
+
+.home-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.home-content h2 {
+    font-weight: 700;
+    font-size: 30pt;
+}
+
+.home-content h3 {
+    font-weight: 500;
+    font-size: 18pt;
+    margin-top: 16pt;
 }
 
 /* Login Page */
