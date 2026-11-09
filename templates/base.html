@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
 
     <title>Home | Student Helpdesk</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    <script src="js/js.js" defer></script>
+    <script src="/static/js/js.js" defer></script>
 </head>
 
 <body>
@@ -19,20 +19,20 @@
     <header>
 
         <div class="header-logo-container">
-            <img src="assets/keele_logo.jpg" alt="Keele University logo">
+            <img src="/static/assets/keele_logo.jpg" alt="Keele University logo">
         </div>
 
         <nav class="main-nav" aria-label="Main navigation">
             <ul>
-                <li><a class="nav-button" href="index.html">HOME</a></li>
-                <li><a class="nav-button" href="tickets.html">MY TICKETS</a></li>
-                <li><a class="nav-button" href="help.html">HELP</a></li>
-                <li><a class="nav-button" href="about.html">ABOUT</a></li>
+                <li><a class="nav-button" href="{{ url_for('index') }}">HOME</a></li>
+                <li><a class="nav-button" href="{{ url_for('tickets') }}">MY TICKETS</a></li>
+                <li><a class="nav-button" href="{{ url_for('help') }}">HELP</a></li>
+                <li><a class="nav-button" href="{{ url_for('about') }}">ABOUT</a></li>
             </ul>
         </nav>
 
         <div class="banner-container">
-            <img src="assets/focus_banner.jpg" alt="Our focus is you">
+            <img src="/static/assets/focus_banner.jpg" alt="Our focus is you">
         </div>
 
         <nav class="utility-nav" aria-label="Accessibility and language">
@@ -52,11 +52,7 @@
 
     </header>
 
-    <main class="home-page">
-        <div class="page-title">
-            <h1>Home</h1>
-        </div>
-    </main>
+    {% block content %}{% endblock %}
 
 </body>
 </html>
