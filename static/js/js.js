@@ -16,3 +16,15 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+const accessibilityOpen = document.getElementById("accessibility-open");
+const accessibilityMenu = document.getElementById("accessibility-menu");
+const accessibilityClose = document.querySelector(".close-icon");
+
+accessibilityOpen.addEventListener("click", () => {
+    accessibilityMenu.hidden = false;
+});
+
+accessibilityClose.addEventListener("click", () => {
+    accessibilityMenu.hidden = true;
+});

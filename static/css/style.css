@@ -529,7 +529,13 @@ header ul {
 /* Accessibility Menu */
 
 .accessibility-menu {
-    max-width: 1000px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 1000;
+    width: 40%;
     padding: 40px;
     box-sizing: border-box;
 
