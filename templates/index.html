@@ -4,9 +4,9 @@
 
     <main class="home-page">
         <div class="page-title">
-            <h1>Home</h1>
+            <h1>Student Helpdesk</h1>
 
-            <a href="login.html" class="login-btn">
+            <a id="login-logout" href="login.html" class="login-btn">
                 <span class="material-symbols-outlined">
                     person
                 </span>
@@ -17,6 +17,45 @@
         <div class="home-content">
             <h2>How can we help you out today?</h2>
             <h3>Create a ticket or find help with common issues.</h3>
+
+            <form action="" class="create-ticket">
+                <h1>Create a Ticket</h1>
+                <p>Tell us about your problem.</p>
+
+                <div class="name-form-group">
+                    <div class="name-fiel">
+                        <label for="first-name">First Name <span class="required">*</span></label>
+                        <input type="text" id="first-name" name="first_name" placeholder="First Name" required>
+                    </div>
+                    
+                    <div class="name-field">
+                        <label for="last-name">Last Name <span class="required">*</span></label>
+                        <input type="text" id="last-name" name="last_name" placeholder="Last Name" required>
+                    </div>
+                </div>
+
+                <div class="email-form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="you@students.keele.ac.uk" required>
+                </div>
+
+                <div class="dropdown-form-group">
+                    <label for="problem-type">What is the problem? <span class="required">*</span></label>
+
+                    <select id="problem-type" name="problem" required>
+                        <option value="" disabled selected>Select a problem</option>
+                        <option value="Login issue">Login issue</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="problem-form-group">
+                    <label for="problem-description">Description of the problem <span class="required">*</span></label>
+                    <textarea name="description" id="problem-description" placeholder="Please describe the problem..." required></textarea>
+                </div>
+
+                <button type="submit" class="problem-submit">Submit Ticket</button>
+            </form>
         </div>
     </main>
 

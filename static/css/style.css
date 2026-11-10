@@ -59,6 +59,108 @@ header ul {
     font-size: 35pt;
 }
 
+/* Create Ticket Form */
+
+.create-ticket {
+    margin-top: 50px;
+    border: 3px solid #222;
+    border-radius: 12px;
+    width: 80%;
+    background: #efebfa;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px 30px;
+}
+
+.create-ticket p {
+    padding-top: 12px;
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* First & Last Name */
+.name-form-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.name-field {
+    width: 100%;
+}
+
+.name-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Other Inputs */
+.email-form-group, .dropdown-form-group, .problem-form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.create-ticket label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.create-ticket input, .create-ticket select, .create-ticket textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    color: #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.create-ticket input:focus, .create-ticket select:focus, .create-ticket textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.create-ticket textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.problem-submit {
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 7px;
+    background: #231c3b;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.problem-submit:hover {
+    background: rgb(23, 53, 135);
+}
+
+.create-ticket textarea {
+    min-height: 150px;
+    height: 150px;
+    resize: none;
+}
+
 /* Main Navigation */
 
 .main-nav {
