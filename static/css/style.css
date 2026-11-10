@@ -619,3 +619,50 @@ accessibility-option h2 {
     background: #231c3b;
     color: #fff;
 }
+
+/* Accessibility Functionality */
+
+/* Text size */
+body.text-small {
+    font-size: 0.9rem;
+}
+
+body.text-normal {
+    font-size: 1rem;
+}
+
+body.text-large {
+    font-size: 1.2rem;
+}
+
+/* Text spacing */
+body.spacing-normal {
+    letter-spacing: normal;
+    line-height: normal;
+}
+
+body.spacing-increased {
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+}
+
+body.spacing-extra {
+    letter-spacing: 0.1em;
+    line-height: 2;
+}
+
+/* High contrast */
+body.high-contrast {
+    background: #000;
+    color: #fff;
+}
+
+body.high-contrast a {
+    color: #ffff00;
+}
+
+body.high-contrast button {
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
+}
