@@ -27,43 +27,22 @@
                 <thead>
                     <th>Ticket ID</th>
                     <th>Customer</th>
-                    <th>Last Updated</th>
                     <th>Subject</th>
                     <th>Status</th>
                     <th>Priority</th>
                     <th>Responded By</th>
                 </thead>
                 <tbody>
+                    {%for ticket in tickets%}
                     <tr>
-                        <!-- sample data below -->
-                        <td>19083-FHWYA</td>
-                        <td>Dave Smith</td>
-                        <td>15:09</td>
-                        <td>Student card not working</td>
-                        <td>In Progress</td>
-                        <td>Medium</td>
-                        <td>Dave Smith</td>
+                        <td>{{ticket[0]}}</td>
+                        <td>{{ticket[1]+" "+ticket[2]}}</td>
+                        <td>{{ticket[4]}}</td>
+                        <td>{{ticket[7]}}</td>
+                        <td>{{ticket[6]}}</td>
+                        <td>{{ticket[8]}}</td>
                     </tr>
-                    <tr>
-                        <!-- sample data below -->
-                        <td>19083-FHWYA</td>
-                        <td>Dave Smith</td>
-                        <td>15:09</td>
-                        <td>Student card not working</td>
-                        <td>In Progress</td>
-                        <td>Medium</td>
-                        <td>Dave Smith</td>
-                    </tr>
-                    <tr>
-                        <!-- sample data below -->
-                        <td>19083-FHWYA</td>
-                        <td>Dave Smith</td>
-                        <td>15:09</td>
-                        <td>Student card not working</td>
-                        <td>In Progress</td>
-                        <td>Medium</td>
-                        <td>Dave Smith</td>
-                    </tr>
+                    {%endfor%}
                 </tbody>
             </table>
         </div>
