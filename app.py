@@ -5,6 +5,7 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET","POST"])
 def index():
+
     if request.method == "POST":
         firstName = request.form["first_name"]
         lastName = request.form["last_name"]
@@ -25,7 +26,15 @@ def index():
 
 @app.route("/tickets")
 def tickets():
-    return render_template("tickets.html")
+
+    with sqlite3.connect("main.db") as search:
+        cursor = search.cursor()
+        cursor.execute("SELECT * FROM tickets")
+
+        results = cursor.fetchall()
+    search.close()
+
+    return render_template("tickets.html", tickets=results)
 
 @app.route("/help")
 def help():
