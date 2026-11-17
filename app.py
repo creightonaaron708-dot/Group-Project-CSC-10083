@@ -1,9 +1,26 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
+import sqlite3
 
 app = Flask(__name__)
 
-@app.route("/")
+@app.route("/", methods=["GET","POST"])
 def index():
+    if request.method == "POST":
+        firstName = request.form["first_name"]
+        lastName = request.form["last_name"]
+        email = request.form["email"]
+        problemType = request.form["problem"]
+        problemDesc = request.form["description"]
+        priority = "High" # PLACEHOLDER
+        status = "In Progress"
+
+        with sqlite3.connect("main.db") as tickets:
+            cursor = tickets.cursor()
+            cursor.execute("INSERT INTO tickets \
+            (first_name,last_name,email,problem_type,problem_desc,priority,status) VALUES (?,?,?,?,?,?,?)", 
+            (firstName,lastName,email,problemType,problemDesc,priority,status))
+            tickets.commit()
+
     return render_template("index.html")
 
 @app.route("/tickets")
