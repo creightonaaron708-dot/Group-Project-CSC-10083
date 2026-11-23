@@ -1,0 +1,5 @@
+# these shouldnt be getting uploaded to the github
+venv/
+__pycache__/
+*.pyc
+.env
