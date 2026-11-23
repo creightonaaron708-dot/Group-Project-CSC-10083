@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, url_for, redirect
 from flask_login import login_required, logout_user, current_user
 from database import init_db, try_load_table, try_insert_into_table, try_update_table, try_delete_from_table
-from auth import Staff, init_login_manager, validate_staff
+from auth import init_login_manager, validate_staff
 
 app = Flask(__name__, instance_relative_config=True)
 
