@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, url_for, redirect
 from flask_login import login_required, logout_user, current_user
 from database import init_db, try_load_table, try_insert_into_table, try_update_table, try_delete_from_table
 from auth import init_login_manager, validate_staff
-import operator
+import operator as op
 import json
 
 app = Flask(__name__, instance_relative_config=True)
@@ -47,7 +47,7 @@ def tickets():
 
     ## have to convert the request forms into json, since jinja returns everything as a string by default when using .get()
     condition = None
-    op = operator.eq
+    operator = op.eq
     if request.method == "POST":
         if request.form.get("open_ticket") != None:
             condition=json.loads(request.form.get("open_ticket"))
@@ -55,9 +55,9 @@ def tickets():
             condition=json.loads(request.form.get("assigned_self"))
         if request.form.get("assigned_other") != None:
             condition=json.loads(request.form.get("assigned_other"))
-            op = operator.ne
+            operator = op.ne
 
-    ticketsData = try_load_table("tickets", condition, op)
+    ticketsData = try_load_table("tickets", condition, operator)
 
     if ticketsData != None:
         return render_template("tickets.html", user=user, tickets=ticketsData)

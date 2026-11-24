@@ -1,7 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData, select, insert, update, delete
 from sqlalchemy.exc import SQLAlchemyError
-import operator
+import operator as op
 
 db = SQLAlchemy()
 dbMetadata = MetaData()
@@ -13,7 +13,7 @@ def init_db(app):
     with app.app_context():
         dbMetadata.reflect(bind=db.engine)
 
-def try_load_table(tableName, conditions=None, operator=operator.eq):
+def try_load_table(tableName, conditions=None, operator=op.eq):
 
     try:
         table = dbMetadata.tables[tableName]
