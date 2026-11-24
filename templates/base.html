@@ -26,7 +26,9 @@
         <nav class="main-nav" aria-label="Main navigation">
             <ul>
                 <li><a class="nav-button" href="{{ url_for('index') }}">HOME</a></li>
+                {% if user.is_anonymous == False %}
                 <li><a class="nav-button" href="{{ url_for('tickets') }}">MY TICKETS</a></li>
+                {% endif %}
                 <li><a class="nav-button" href="{{ url_for('help') }}">HELP</a></li>
                 <li><a class="nav-button" href="{{ url_for('about') }}">ABOUT</a></li>
             </ul>

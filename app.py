@@ -1,7 +1,18 @@
-from flask import Flask, render_template, request
-import sqlite3
+from flask import Flask, render_template, request, url_for, redirect
+from flask_login import login_required, logout_user, current_user
+from database import init_db, try_load_table, try_insert_into_table, try_update_table, try_delete_from_table
+from auth import init_login_manager, validate_staff
 
-app = Flask(__name__)
+app = Flask(__name__, instance_relative_config=True)
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///main.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config["SECRET_KEY"] = "testkey"
+
+init_db(app)
+init_login_manager(app)
+
+user = current_user
 
 @app.route("/", methods=["GET","POST"])
 def index():
@@ -15,38 +26,59 @@ def index():
         priority = "High" # PLACEHOLDER
         status = "In Progress"
 
-        with sqlite3.connect("main.db") as tickets:
-            cursor = tickets.cursor()
-            cursor.execute("INSERT INTO tickets \
-            (first_name,last_name,email,problem_type,problem_desc,priority,status) VALUES (?,?,?,?,?,?,?)", 
-            (firstName,lastName,email,problemType,problemDesc,priority,status))
-            tickets.commit()
+        try_insert_into_table("tickets",
+                              {
+                                "first_name" : firstName,
+                                "last_name" : lastName,
+                                "email" : email,
+                                "problem_type" : problemType,
+                                "problem_desc" : problemDesc,
+                                "priority" : priority,
+                                "status" : status
+                                })
 
-    return render_template("index.html")
+    return render_template("index.html", user=user)
 
 @app.route("/tickets")
+@login_required
 def tickets():
 
-    with sqlite3.connect("main.db") as search:
-        cursor = search.cursor()
-        cursor.execute("SELECT * FROM tickets")
+    ticketsData = try_load_table("tickets")
 
-        results = cursor.fetchall()
-    search.close()
-
-    return render_template("tickets.html", tickets=results)
+    if ticketsData != None:
+        return render_template("tickets.html", user=user, tickets=ticketsData)
 
 @app.route("/help")
 def help():
-    return render_template("help.html")
+    return render_template("help.html", user=user)
 
 @app.route("/about")
 def about():
-    return render_template("about.html")
+    return render_template("about.html", user=user)
 
-@app.route("/login")
+@app.route("/login", methods=["GET","POST"])
 def login():
-    return render_template("login.html")
+
+    if request.method == "POST":
+        email = request.form.get("email")
+        password = request.form.get("password")
+
+        staffData = try_load_table("staff", { "email" : email })
+        staffValid = validate_staff(staffData[0], password)
+
+        if staffValid:
+            return redirect(url_for("tickets"))
+        else:
+            return render_template("login.html", user=user, error="Invalid email or password")
+
+    return render_template("login.html", user=user)
+
+@app.route("/logout")
+@login_required
+def logout():
+    
+    logout_user()
+    return redirect(url_for("login"))
 
 if __name__ == '__main__':
     app.run(debug=True)

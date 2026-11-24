@@ -35,12 +35,12 @@
                 <tbody>
                     {%for ticket in tickets%}
                     <tr>
-                        <td>{{ticket[0]}}</td>
-                        <td>{{ticket[1]+" "+ticket[2]}}</td>
-                        <td>{{ticket[4]}}</td>
-                        <td>{{ticket[7]}}</td>
-                        <td>{{ticket[6]}}</td>
-                        <td>{{ticket[8]}}</td>
+                        <td>{{ ticket.id }}</td>
+                        <td>{{ ticket.first_name +" "+ ticket.last_name }}</td>
+                        <td>{{ ticket.problem_type }}</td>
+                        <td>{{ ticket.status }}</td>
+                        <td>{{ ticket.priority }}</td>
+                        <td>{{ ticket.assigned_staff }}</td>
                     </tr>
                     {%endfor%}
                 </tbody>
