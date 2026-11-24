@@ -24,7 +24,7 @@ def index():
         problemType = request.form["problem"]
         problemDesc = request.form["description"]
         priority = "High" # PLACEHOLDER
-        status = "In Progress"
+        status = "Open"
 
         try_insert_into_table("tickets",
                               {
@@ -39,10 +39,22 @@ def index():
 
     return render_template("index.html", user=user)
 
-@app.route("/tickets")
+@app.route("/tickets", methods=["GET","POST"])
 @login_required
 def tickets():
 
+    condition = None
+    operator = "="
+    if request.method == "POST":
+        if request.form.get("open_ticket") != None:
+            condition=request.form.get("open_ticket")
+        if request.form.get("assigned_self") != None:
+            condition=request.form.get("assigned_self")
+        if request.form.get("assigned_other") != None:
+            condition=request.form.get("assigned_other")
+        if request.form.get("unassigned") != None:
+            condition=request.form.get("unassigned")
+    
     ticketsData = try_load_table("tickets")
 
     if ticketsData != None:

@@ -13,7 +13,7 @@ def init_db(app):
     with app.app_context():
         dbMetadata.reflect(bind=db.engine)
 
-def try_load_table(tableName, conditions=None):
+def try_load_table(tableName, conditions=None, operator="=="):
 
     try:
         table = dbMetadata.tables[tableName]
@@ -21,7 +21,7 @@ def try_load_table(tableName, conditions=None):
 
         if conditions != None:
             for column, value in conditions.items():
-                selectQuery = selectQuery.where(table.c[column] == value)
+                selectQuery = selectQuery.where(eval(table.c[column] +operator+ value))
 
         tableResults = db.session.execute(selectQuery)
         tableData = tableResults.fetchall()
