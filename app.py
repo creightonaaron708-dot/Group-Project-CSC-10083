@@ -2,6 +2,8 @@ from flask import Flask, render_template, request, url_for, redirect
 from flask_login import login_required, logout_user, current_user
 from database import init_db, try_load_table, try_insert_into_table, try_update_table, try_delete_from_table
 from auth import init_login_manager, validate_staff
+import operator as op
+import json
 
 app = Flask(__name__, instance_relative_config=True)
 
@@ -24,7 +26,7 @@ def index():
         problemType = request.form["problem"]
         problemDesc = request.form["description"]
         priority = "High" # PLACEHOLDER
-        status = "In Progress"
+        status = "Open"
 
         try_insert_into_table("tickets",
                               {
@@ -39,11 +41,23 @@ def index():
 
     return render_template("index.html", user=user)
 
-@app.route("/tickets")
+@app.route("/tickets", methods=["GET","POST"])
 @login_required
 def tickets():
 
-    ticketsData = try_load_table("tickets")
+    ## have to convert the request forms into json, since jinja returns everything as a string by default when using .get()
+    condition = None
+    operator = op.eq
+    if request.method == "POST":
+        if request.form.get("open_ticket") != None:
+            condition=json.loads(request.form.get("open_ticket"))
+        if request.form.get("assigned_self") != None:
+            condition=json.loads(request.form.get("assigned_self"))
+        if request.form.get("assigned_other") != None:
+            condition=json.loads(request.form.get("assigned_other"))
+            operator = op.ne
+
+    ticketsData = try_load_table("tickets", condition, operator)
 
     if ticketsData != None:
         return render_template("tickets.html", user=user, tickets=ticketsData)

@@ -8,18 +8,20 @@
         </div>
 
         <div class="ticket-filter-container">
-            <button class="ticket-filter-button" type="button">
-                Open Tickets
-            </button>
-            <button class="ticket-filter-button" type="button">
-                Assigned to  me
-            </button>
-            <button class="ticket-filter-button" type="button">
-                Assigned to others
-            </button>
-            <button class="ticket-filter-button" type="button">
-                Unassigned
-            </button>
+            <form method="POST">
+                <button class="ticket-filter-button" type="submit">
+                    All Tickets
+                </button>
+                <button class="ticket-filter-button" type="submit" name="open_ticket" value='{{ {"status":"Open"} | tojson }}'>
+                    Open Tickets
+                </button>
+                <button class="ticket-filter-button" type="submit" name="assigned_self" value='{{ {"assigned_staff":user.email} | tojson }}'>
+                    Assigned to  me
+                </button>
+                <button class="ticket-filter-button" type="submit" name="assigned_other" value='{{ {"assigned_staff":user.email} | tojson }}'>
+                    Assigned to others
+                </button>
+            </form>
         </div>
 
         <div class="ticket-list-container">

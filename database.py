@@ -1,9 +1,9 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData, select, insert, update, delete
 from sqlalchemy.exc import SQLAlchemyError
+import operator as op
 
 db = SQLAlchemy()
-
 dbMetadata = MetaData()
 
 def init_db(app):
@@ -13,7 +13,7 @@ def init_db(app):
     with app.app_context():
         dbMetadata.reflect(bind=db.engine)
 
-def try_load_table(tableName, conditions=None):
+def try_load_table(tableName, conditions=None, operator=op.eq):
 
     try:
         table = dbMetadata.tables[tableName]
@@ -21,7 +21,7 @@ def try_load_table(tableName, conditions=None):
 
         if conditions != None:
             for column, value in conditions.items():
-                selectQuery = selectQuery.where(table.c[column] == value)
+                selectQuery = selectQuery.where(operator(table.c[column], value)) ## by default, this just means "table.c[column] == value"
 
         tableResults = db.session.execute(selectQuery)
         tableData = tableResults.fetchall()
