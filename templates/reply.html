@@ -4,24 +4,52 @@
 
     <main class="reply-page">
     <div class="left-column">
-        <div class="reply-box"></div>
-        <div class="reply-box2">
-            <div id="editor"></div>
+        <div class="ticket-info">
+            <h2>Login Issue</h2>
 
-            <div class="attachments">
-                <input
-                    type="file"
-                    id="file-upload"
-                    accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
-                    multiple
-                >
-                <ul id="file-list"></ul>
+            <p><span class="bold">Customer:</span> CUSTOMERNAME</p>
+            <p><span class="bold">Description of Problem:</span></p>
+            <p>problem</p>
+        </div>
+        <div class="comments">
+            <h2>Comments</h2>
+
+            <div class="previous-comments">
+                <div class="comment">
+                    <h3>Commenter Name</h3>
+                    <p>Comment</p>
+                </div>
+            </div>
+
+            <div class="new-comment">
+                <input type="text" id="new-comment" name="new_comment" placeholder="Enter comment" required>
+                <button type="submit">Add Comment</button>
             </div>
         </div>
     </div>
     <div class="right-column">
-        <div class="showcase"></div>
-        <div class="ticket-status"></div>
+        <div class="ticket-details">
+            <h2>Ticket Details</h2>
+
+            <p><span class="bold">Customer: </span>CUSTOMER NAME</p>
+            <p><span class="bold">Ticket ID: </span>TICKET ID</p>
+            <p><span class="bold">Subject: </span>SUBJECT</p>
+            <p><span class="bold">Priority: </span>HIGH</p>
+            <p><span class="bold">Last Replier: </span>LAST REPLIER</p>
+        </div>
+        <div class="ticket-status">
+            <p><span class="bold">Ticket Status: </span>New Ticket</p>
+
+            <div class="change-ticket-status">
+                <label for="change-ticket-status">Edit Ticket Status:</label>
+
+                <select id="change-ticket-status" name="status" required>                        <option value="" disabled selected>Select a status</option>
+                    <option value="Open">Open</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+        </div>
     </div>
 </main>
 </div>
