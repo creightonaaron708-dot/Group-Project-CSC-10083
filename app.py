@@ -75,7 +75,10 @@ def login():
         password = request.form.get("password")
 
         staffData = try_load_table("staff", { "email" : email })
-        staffValid = validate_staff(staffData[0], password)
+        if staffData:
+            staffValid = validate_staff(staffData[0], password)
+    else:
+        staffValid = False
 
         if staffValid:
             return redirect(url_for("tickets"))
