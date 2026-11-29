@@ -82,12 +82,12 @@ def login():
         password = request.form.get("password")
 
         staffData = try_load_table("staff", { "email" : email })
-        staffValid = validate_staff(staffData[0], password)
+        staffValid = validate_staff(staffData[0], password) if staffData != None else False
 
         if staffValid:
             return redirect(url_for("tickets"))
-        else:
-            return render_template("login.html", user=user, error="Invalid email or password")
+
+        return render_template("login.html", user=user, error="Invalid email or password")
 
     return render_template("login.html", user=user)
 
