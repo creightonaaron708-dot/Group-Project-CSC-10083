@@ -446,7 +446,7 @@ header ul {
     margin-bottom: 100px;
 }
 /* Reply box 1 Styling */
-.reply-box {
+.ticket-info {
     width: 400px;
     height: 200px;
     background-color: white;
@@ -454,9 +454,15 @@ header ul {
     width: 1000px;
     height: 500px;
     border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    padding: 20px 20px;
+    gap: 20px;
+    font-size: 18pt;
 }
 /* Reply box 2 Styling */
-.reply-box2 {
+.comments {
     width: 100%;
     max-width: 1000px;
     height: auto;
@@ -465,6 +471,46 @@ header ul {
     border-radius: 10px;
     margin-top: 30px;
     box-sizing: border-box;
+    padding: 20px 20px;
+    font-size: 16pt;
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    gap: 20px;
+}
+
+.comment {
+    border: 1px solid #000;
+    padding: 10px 10px;
+    border-radius: 12px;
+}
+
+.new-comment {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    gap: 10px;
+}
+
+.new-comment input {
+    padding: 10px 10px;
+    font-size: 17pt;
+    font-weight: 600;
+    width: 85%;
+    border-radius: 12px;
+    border: 1px solid #222;
+    height: 100%;
+}
+
+.new-comment button {
+    padding: 10px 10px;
+    font-size: 14pt;
+    font-weight: 600;
+    border-radius: 12px;
+    border: 1px solid #222;
+    height: 100%;
 }
 
 /* quill editorStyling */
@@ -488,12 +534,17 @@ header ul {
     padding: 30px;
 }
 /* showcase box styling */
-.showcase {
+.ticket-details {
     background-color: white;
-    text-align: center;
     border-radius: 10px;
     border: 2px solid black;
     height: 500px;
+    padding: 20px 20px;
+    font-size: 18pt;
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    gap: 20px;
 }
 /* ticket status box styling */
 .ticket-status {
@@ -502,14 +553,30 @@ header ul {
     border: 2px solid black;
     height: 350px;
     padding-top: 30px;
-    text-align: center;
-    ;
-}
-
-.right-column {
+    padding: 20px 20px;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    align-items: top;
+    font-size: 18pt;
+    gap: 20px;
+}
+
+.change-ticket-status {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.change-ticket-status select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    color: #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .login-logout-button {
