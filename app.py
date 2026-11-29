@@ -70,6 +70,10 @@ def help():
 def about():
     return render_template("about.html", user=user)
 
+@app.route("/reply")
+def reply():
+    return render_template("reply.html", user=user)
+
 @app.route("/login", methods=["GET","POST"])
 def login():
 
