@@ -66,10 +66,6 @@ def tickets():
 def help():
     return render_template("help.html", user=user)
 
-@app.route("/about")
-def about():
-    return render_template("about.html", user=user)
-
 @app.route("/reply")
 def reply():
     return render_template("reply.html", user=user)
