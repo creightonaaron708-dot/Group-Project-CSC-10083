@@ -26,9 +26,6 @@ def try_load_table(tableName, conditions=None, operator=op.eq):
         tableResults = db.session.execute(selectQuery)
         tableData = tableResults.fetchall()
 
-        if tableData == []:
-            return None
-
         return tableData
     
     except SQLAlchemyError as e:

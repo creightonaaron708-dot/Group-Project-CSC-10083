@@ -5,40 +5,43 @@
     <main class="reply-page">
     <div class="left-column">
         <div class="ticket-info">
-            <h2>Login Issue</h2>
+            <h2>{{ ticket.problem_type }}</h2>
 
-            <p><span class="bold">Customer:</span> CUSTOMERNAME</p>
             <p><span class="bold">Description of Problem:</span></p>
-            <p>problem</p>
+            <p>{{ ticket.problem_desc }}</p>
         </div>
         <div class="comments">
             <h2>Comments</h2>
 
             <div class="previous-comments">
-                <div class="comment">
-                    <h3>Commenter Name</h3>
-                    <p>Comment</p>
-                </div>
+                {%for comment in comments%}
+                    <div class="comment">
+                        <h3>{{ comment.staffEmail }}</h3>
+                        <p>{{ comment.content }}</p>
+                    </div>
+                {%endfor%}
             </div>
 
-            <div class="new-comment">
-                <input type="text" id="new-comment" name="new_comment" placeholder="Enter comment" required>
-                <button type="submit">Add Comment</button>
-            </div>
+            <form method="POST" action="">
+                <div class="new-comment">
+                    <input type="text" id="new-comment" name="new_comment" placeholder="Enter comment" required>
+                    <button type="submit">Add Comment</button>
+                </div>
+            </form>
+
         </div>
     </div>
     <div class="right-column">
         <div class="ticket-details">
             <h2>Ticket Details</h2>
 
-            <p><span class="bold">Customer: </span>CUSTOMER NAME</p>
-            <p><span class="bold">Ticket ID: </span>TICKET ID</p>
-            <p><span class="bold">Subject: </span>SUBJECT</p>
-            <p><span class="bold">Priority: </span>HIGH</p>
-            <p><span class="bold">Last Replier: </span>LAST REPLIER</p>
+            <p><span class="bold">Customer: </span>{{ ticket.first_name +" "+ ticket.last_name }}</p>
+            <p><span class="bold">Ticket ID: </span>{{ ticket.id }}</p>
+            <p><span class="bold">Subject: </span>{{ ticket.problem_type }}</p>
+            <p><span class="bold">Priority: </span>{{ ticket.priority }}</p>
         </div>
         <div class="ticket-status">
-            <p><span class="bold">Ticket Status: </span>New Ticket</p>
+            <p><span class="bold">Ticket Status: </span>{{ ticket.status }}</p>
 
             <div class="change-ticket-status">
                 <label for="change-ticket-status">Edit Ticket Status:</label>
