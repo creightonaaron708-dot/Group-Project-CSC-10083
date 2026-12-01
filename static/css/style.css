@@ -286,6 +286,30 @@ header ul {
     margin-top: 16pt;
 }
 
+.bold {
+    font-weight: 700;
+}
+
+/* Help Page */
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.about-text {
+    font-weight: 800;
+    font-size: 18pt;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.about-text p {
+    font-weight: 500;
+}
+
 /* Login Page */
 
 .login-page {
