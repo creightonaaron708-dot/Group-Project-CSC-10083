@@ -73,20 +73,42 @@ def reply():
     ticketID = request.args.get("ticketID")
 
     if request.method == "POST":
-        commentContent = request.form.get("new_comment")
+        if request.form.get("new_comment") != None:
+            commentContent = request.form.get("new_comment")
 
-        try_insert_into_table("comments", 
-                              {
-                                  "ticketID" : ticketID,
-                                  "staffEmail" : user.email,
-                                  "content" : commentContent
-                              })
+            try_insert_into_table("comments", 
+                                {
+                                    "ticketID" : ticketID,
+                                    "staffEmail" : user.email,
+                                    "content" : commentContent
+                                })
+
+        if request.form.get("status") != None:
+            newStatus = request.form.get("status")
+
+            try_update_table("tickets", 
+                             {"id" : ticketID},
+                             {"status" : newStatus})
+
+        if request.form.get("priority") != None:
+            newPriority = request.form.get("priority")
+        
+            try_update_table("tickets", 
+                             {"id" : ticketID},
+                             {"priority" : newPriority})
+
+        if request.form.get("assigned") != None:
+            newAssigned = request.form.get("assigned")
+        
+            try_update_table("tickets", 
+                             {"id" : ticketID},
+                             {"assigned_staff" : newAssigned})
 
     ticketData = try_load_table("tickets", {"id" : ticketID})
-
     commentsData = try_load_table("comments", {"ticketID" : ticketID})
+    staffData = try_load_table("staff")
 
-    return render_template("reply.html", user=user, ticket=ticketData[0], comments=commentsData)
+    return render_template("reply.html", user=user, ticket=ticketData[0], comments=commentsData, staffList=staffData)
 
 @app.route("/login", methods=["GET","POST"])
 def login():
