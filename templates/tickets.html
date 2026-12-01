@@ -43,6 +43,7 @@
                         <td>{{ ticket.status }}</td>
                         <td>{{ ticket.priority }}</td>
                         <td>{{ ticket.assigned_staff }}</td>
+                        <td><a href="{{ url_for('reply', ticketID=ticket.id) }}">VIEW</a></td>
                     </tr>
                     {%endfor%}
                 </tbody>

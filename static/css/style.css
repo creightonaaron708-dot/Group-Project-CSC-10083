@@ -532,7 +532,6 @@ header ul {
     background-color: white;
     border-radius: 10px;
     border: 2px solid black;
-    height: 500px;
     padding: 20px 20px;
     font-size: 18pt;
     display: flex;
@@ -540,8 +539,8 @@ header ul {
     align-items: top;
     gap: 20px;
 }
-/* ticket status box styling */
-.ticket-status {
+/* ticket edit box styling */
+.ticket-edit {
     background-color: white;
     border-radius: 10px;
     border: 2px solid black;
@@ -555,13 +554,13 @@ header ul {
     gap: 20px;
 }
 
-.change-ticket-status {
+.ticket-edit-option {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.change-ticket-status select {
+.ticket-edit-option select {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid #d1d5db;

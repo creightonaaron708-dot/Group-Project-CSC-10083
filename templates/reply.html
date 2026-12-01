@@ -5,49 +5,78 @@
     <main class="reply-page">
     <div class="left-column">
         <div class="ticket-info">
-            <h2>Login Issue</h2>
+            <h2>{{ ticket.problem_type }}</h2>
 
-            <p><span class="bold">Customer:</span> CUSTOMERNAME</p>
             <p><span class="bold">Description of Problem:</span></p>
-            <p>problem</p>
+            <p>{{ ticket.problem_desc }}</p>
         </div>
         <div class="comments">
             <h2>Comments</h2>
 
             <div class="previous-comments">
-                <div class="comment">
-                    <h3>Commenter Name</h3>
-                    <p>Comment</p>
-                </div>
+                {%for comment in comments%}
+                    <div class="comment">
+                        <h3>{{ comment.staffEmail }}</h3>
+                        <p>{{ comment.content }}</p>
+                    </div>
+                {%endfor%}
             </div>
 
-            <div class="new-comment">
-                <input type="text" id="new-comment" name="new_comment" placeholder="Enter comment" required>
-                <button type="submit">Add Comment</button>
-            </div>
+            <form method="POST" action="">
+                <div class="new-comment">
+                    <input type="text" id="new-comment" name="new_comment" placeholder="Enter comment" required>
+                    <button type="submit">Add Comment</button>
+                </div>
+            </form>
+
         </div>
     </div>
     <div class="right-column">
         <div class="ticket-details">
             <h2>Ticket Details</h2>
 
-            <p><span class="bold">Customer: </span>CUSTOMER NAME</p>
-            <p><span class="bold">Ticket ID: </span>TICKET ID</p>
-            <p><span class="bold">Subject: </span>SUBJECT</p>
-            <p><span class="bold">Priority: </span>HIGH</p>
-            <p><span class="bold">Last Replier: </span>LAST REPLIER</p>
+            <p><span class="bold">Customer: </span>{{ ticket.first_name +" "+ ticket.last_name }}</p>
+            <p><span class="bold">Ticket ID: </span>{{ ticket.id }}</p>
+            <p><span class="bold">Subject: </span>{{ ticket.problem_type }}</p>
+            <p><span class="bold">Status: </span>{{ ticket.status }}</p>
+            <p><span class="bold">Priority: </span>{{ ticket.priority }}</p>
+            <p><span class="bold">Assigned staff: </span>{{ ticket.assigned_staff }}</p>
         </div>
-        <div class="ticket-status">
-            <p><span class="bold">Ticket Status: </span>New Ticket</p>
+        <div class="ticket-edit">
+            <p><span class="bold">Edit ticket: </span>
 
-            <div class="change-ticket-status">
-                <label for="change-ticket-status">Edit Ticket Status:</label>
+            <div class="ticket-edit-option">
+                <form method="POST" action="">
+                    <select id="change-ticket-status" name="status" onchange="this.form.submit()" required>
+                        <option value="" disabled selected>Change status</option>
+                        <option value="Open">Open</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </form>
+            </div>
 
-                <select id="change-ticket-status" name="status" required>                        <option value="" disabled selected>Select a status</option>
-                    <option value="Open">Open</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Closed">Closed</option>
-                </select>
+            <div class="ticket-edit-option">
+                <form method="POST" action="">
+                    <select id="change-ticket-priority" name="priority" onchange="this.form.submit()" required>
+                        <option value="" disabled selected>Change priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="ticket-edit-option">
+                <form method="POST" action="">
+                    <select id="change-ticket-assigned" name="assigned" onchange="this.form.submit()" required>
+                        <option value="" disabled selected>Change assigned staff</option>
+                        <option value="{{ NULL }}">Unassign</option>
+                        {%for staff in staffList%}
+                            <option value="{{ staff.email }}">{{ staff.email }}</option>
+                        {%endfor%}
+                    </select>
+                </form>
             </div>
         </div>
     </div>

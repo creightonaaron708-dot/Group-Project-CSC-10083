@@ -66,9 +66,49 @@ def tickets():
 def help():
     return render_template("help.html", user=user)
 
-@app.route("/reply")
+@app.route("/reply", methods=["GET","POST"])
+@login_required
 def reply():
-    return render_template("reply.html", user=user)
+
+    ticketID = request.args.get("ticketID")
+
+    if request.method == "POST":
+        if request.form.get("new_comment") != None:
+            commentContent = request.form.get("new_comment")
+
+            try_insert_into_table("comments", 
+                                {
+                                    "ticketID" : ticketID,
+                                    "staffEmail" : user.email,
+                                    "content" : commentContent
+                                })
+
+        if request.form.get("status") != None:
+            newStatus = request.form.get("status")
+
+            try_update_table("tickets", 
+                             {"id" : ticketID},
+                             {"status" : newStatus})
+
+        if request.form.get("priority") != None:
+            newPriority = request.form.get("priority")
+        
+            try_update_table("tickets", 
+                             {"id" : ticketID},
+                             {"priority" : newPriority})
+
+        if request.form.get("assigned") != None:
+            newAssigned = request.form.get("assigned")
+        
+            try_update_table("tickets", 
+                             {"id" : ticketID},
+                             {"assigned_staff" : newAssigned})
+
+    ticketData = try_load_table("tickets", {"id" : ticketID})
+    commentsData = try_load_table("comments", {"ticketID" : ticketID})
+    staffData = try_load_table("staff")
+
+    return render_template("reply.html", user=user, ticket=ticketData[0], comments=commentsData, staffList=staffData)
 
 @app.route("/login", methods=["GET","POST"])
 def login():
@@ -78,7 +118,7 @@ def login():
         password = request.form.get("password")
 
         staffData = try_load_table("staff", { "email" : email })
-        staffValid = validate_staff(staffData[0], password) if staffData != None else False
+        staffValid = validate_staff(staffData[0], password) if staffData != [] else False
 
         if staffValid:
             return redirect(url_for("tickets"))
