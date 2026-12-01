@@ -20,26 +20,43 @@ user = current_user
 def index():
 
     if request.method == "POST":
-        firstName = request.form["first_name"]
-        lastName = request.form["last_name"]
-        email = request.form["email"]
-        problemType = request.form["problem"]
-        problemDesc = request.form["description"]
-        priority = "High" # PLACEHOLDER
-        status = "Open"
 
-        try_insert_into_table("tickets",
-                              {
-                                "first_name" : firstName,
-                                "last_name" : lastName,
-                                "email" : email,
-                                "problem_type" : problemType,
-                                "problem_desc" : problemDesc,
-                                "priority" : priority,
-                                "status" : status
-                                })
+        priorityDict = {
+            "High" : ["Technical issue"],
+            "Medium": ["Login issue"],
+            "Low": ["Other"]
+        }
 
-    return render_template("index.html", user=user)
+        firstName = request.form.get("first_name")
+        lastName = request.form.get("last_name")
+        email = request.form.get("email")
+        problemType = request.form.get("problem")
+        problemDesc = request.form.get("description")
+        problem = request.form.get("problem")
+
+        ticketEmail = request.form.get("ticket_email")
+
+        if None not in {firstName,lastName,email,problemType,problemDesc,problem}:
+            
+            priority = [key for key,value in priorityDict.items() if problem in value][0]
+
+            try_insert_into_table("tickets",
+                                {
+                                    "first_name" : firstName,
+                                    "last_name" : lastName,
+                                    "email" : email,
+                                    "problem_type" : problemType,
+                                    "problem_desc" : problemDesc,
+                                    "priority" : priority,
+                                    "status" : "Open"
+                                    })
+
+        if ticketEmail != None:
+
+            ticketData = try_load_table("tickets", { "email" : ticketEmail})
+            return render_template("index.html", user=user, tickets=ticketData)
+
+    return render_template("index.html", user=user, tickets=None)
 
 @app.route("/tickets", methods=["GET","POST"])
 @login_required
