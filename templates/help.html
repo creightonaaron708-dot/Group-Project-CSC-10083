@@ -5,22 +5,36 @@
     <main class="home-page">
         <div class="page-title">
             <h1>Help</h1>
+
+            {% if user.is_anonymous == False %}
+                <a id="login" href="{{ url_for('logout') }}" class="login-logout-btn">
+                    <span class="material-symbols-outlined">
+                        person
+                    </span>
+                    Log out
+                </a>
+            {% else %}
+                <a id="logout" href="{{ url_for('login') }}" class="login-logout-btn">
+                    <span class="material-symbols-outlined">
+                        person
+                    </span>
+                    Login
+                </a>
+            {% endif %}
         </div>
 
         <div class="info">
-            <p about="IT-text">
-                IT Service Desk <br>
-                Telephone: +44 (0)1782 733636<br>
-                Email: it.service@keele.ac.uk
-            </p><br>
-            <p class="about-text">
-                Human resources
-                For all enquiries to the Human Resources Department, 
-                Payroll and Pensions Department, 
-                and Organisational Development<br>
-                Telephone: +44 (0)1782 731816<br>
-                Ground floor, IC2 Building
-            </p>
+            <div class="about-text">
+                <h2>IT Service Desk</h2>
+                <p><span class="bold">Telephone:</span> +44 (0)1782 733636</p>
+                <p><span class="bold">Email:</span> it.service@keele.ac.uk</p>
+            </div>
+            <div class="about-text">
+                <h2>Human Resouces</h2>
+                <p>For all enquiries to the Human Resources Department, Payroll and Pensions Department, and Organisational Development</p>
+                <p><span class="bold">Telephone:</span> +44 (0)1782 731816</p>
+                <p>Ground floor, IC2 Building</p>
+            </div>
         </div>
     </main>
 

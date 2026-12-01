@@ -5,6 +5,22 @@
     <main class="tickets-page">
         <div class="page-title">
             <h1>Tickets</h1>
+
+            {% if user.is_anonymous == False %}
+                <a id="login" href="{{ url_for('logout') }}" class="login-logout-btn">
+                    <span class="material-symbols-outlined">
+                        person
+                    </span>
+                    Log out
+                </a>
+            {% else %}
+                <a id="logout" href="{{ url_for('login') }}" class="login-logout-btn">
+                    <span class="material-symbols-outlined">
+                        person
+                    </span>
+                    Login
+                </a>
+            {% endif %}
         </div>
 
         <div class="ticket-filter-container">
@@ -33,6 +49,7 @@
                     <th>Status</th>
                     <th>Priority</th>
                     <th>Responded By</th>
+                    <th></th>
                 </thead>
                 <tbody>
                     {%for ticket in tickets%}
@@ -43,7 +60,7 @@
                         <td>{{ ticket.status }}</td>
                         <td>{{ ticket.priority }}</td>
                         <td>{{ ticket.assigned_staff }}</td>
-                        <td><a href="{{ url_for('reply', ticketID=ticket.id) }}">VIEW</a></td>
+                        <td><a href="{{ url_for('reply', ticketID=ticket.id) }}" class="view-btn">VIEW</a></td>
                     </tr>
                     {%endfor%}
                 </tbody>
