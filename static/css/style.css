@@ -390,6 +390,12 @@ header ul {
     padding: 16px 32px;
 }
 
+.view-btn {
+    text-decoration: none;
+    font-weight: 600;
+    color: #000;
+}
+
 /* Filter Menu */
 
 .ticket-filter-container {
