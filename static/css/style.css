@@ -199,7 +199,7 @@ header ul {
 
 .banner-container {
     width: 100%;
-    margin-top: 90px;
+    margin-top: 350px;
 }
 
 .banner-container img {
@@ -209,6 +209,11 @@ header ul {
 }
 
 /* Accessibility & Language */
+
+#accessibility-open {
+    font-weight: 600;
+    font-size: 18pt;
+}
 
 .utility-nav {
     width: 100%;
