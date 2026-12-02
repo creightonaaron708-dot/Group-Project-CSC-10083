@@ -71,7 +71,7 @@
                 <form method="POST" action="">
                     <select id="change-ticket-assigned" name="assigned" onchange="this.form.submit()" required>
                         <option value="" disabled selected>Change assigned staff</option>
-                        <option value="{{ NULL }}">Unassign</option>
+                        <option value="{{ None }}">Unassign</option>
                         {%for staff in staffList%}
                             <option value="{{ staff.email }}">{{ staff.email }}</option>
                         {%endfor%}

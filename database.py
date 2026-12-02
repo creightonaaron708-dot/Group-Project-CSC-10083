@@ -6,21 +6,38 @@ import operator as op
 db = SQLAlchemy()
 dbMetadata = MetaData()
 
-def init_db(app):
+def init_db(app: object):
+    """
+    Initiates SQLAlchemy, and loads the database into the provided app.
+
+    Parameters:
+        app (object): Flask object associated with the app
+    """
 
     db.init_app(app)
 
     with app.app_context():
         dbMetadata.reflect(bind=db.engine)
 
-def try_load_table(tableName, conditions=None, operator=op.eq):
+def try_load_table(tableName: str, search: dict=None, operator=op.eq):
+    """
+        Queries the database and returns the result associated with the given conditions (if any)
+    
+        Parameters:
+            tableName (str): Name of the table being accessed
+            search (dict): The key (column name) and value (column value) to use in the query search (leave empty to search whole table)
+            operator (function): The operator to use in the query search (provide operator from the operator module) - default is an "==" comparison between the conditions
+
+        Returns:
+            Sequence: list containing the table rows matching the conditions
+    """
 
     try:
         table = dbMetadata.tables[tableName]
         selectQuery = select(table)
 
-        if conditions != None:
-            for column, value in conditions.items():
+        if search != None:
+            for column, value in search.items():
                 selectQuery = selectQuery.where(operator(table.c[column], value)) ## by default, this just means "table.c[column] == value"
 
         tableResults = db.session.execute(selectQuery)
@@ -34,7 +51,17 @@ def try_load_table(tableName, conditions=None, operator=op.eq):
 
         return None
 
-def try_insert_into_table(tableName, data):
+def try_insert_into_table(tableName: str, data: dict):
+    """
+        Inserts the given data into the given table
+        
+        Parameters:
+            tableName (str): Name of the table being accessed
+            data (dict): The key (column name) and value (column value) to use in the insertion.
+    
+        Returns:
+            bool: True if insertion was successful, False if otherwise
+    """
 
     try:
         table = dbMetadata.tables[tableName]
@@ -51,13 +78,24 @@ def try_insert_into_table(tableName, data):
 
         return False
 
-def try_update_table(tableName, conditions, data):
+def try_update_table(tableName: str, rowSearch: dict, data: dict):
+    """
+        Updates the row in the table with the given data
+        
+        Parameters:
+            tableName (str): Name of the table being accessed
+            rowSearch (dict): The key (column name) and value (column value) used to search and retrieve the required row
+            data (dict): The data (value) to supply to the given row column (key)
+    
+        Returns:
+            bool: True if update was successful, False if otherwise
+        """
 
     try:
         table = dbMetadata.tables[tableName]
         updateQuery = update(table)
 
-        for column, value in conditions.items():
+        for column, value in rowSearch.items():
             updateQuery = updateQuery.where(table.c[column] == value)
 
         updateQuery = updateQuery.values(**data)
@@ -71,24 +109,4 @@ def try_update_table(tableName, conditions, data):
         db.session.rollback()
         print(f"Error while updating database: {e}")
 
-        return False
-
-def try_delete_from_table(tableName, conditions):
-
-    try:
-        table = dbMetadata.tables[tableName]
-        deleteQuery = delete(table)
-
-        for column, value in conditions.items():
-            deleteQuery = deleteQuery.where(table.c[column] == value)
-
-        db.session.execute(deleteQuery)
-        db.session.commit()
-
-        return True
-
-    except SQLAlchemyError as e:
-        db.session.rollback()
-        print(f"Error while deleting from database: {e}")
-    
         return False
