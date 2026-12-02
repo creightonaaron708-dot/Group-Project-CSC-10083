@@ -1,9 +1,15 @@
 from flask import Flask, render_template, request, url_for, redirect
 from flask_login import login_required, logout_user, current_user
-from database import init_db, try_load_table, try_insert_into_table, try_update_table, try_delete_from_table
+from database import init_db, try_load_table, try_insert_into_table, try_update_table
 from auth import init_login_manager, validate_staff
 import operator as op
 import json
+
+##########
+"""
+Global variables, configurations and init functions
+"""
+##########
 
 app = Flask(__name__, instance_relative_config=True)
 
@@ -15,6 +21,12 @@ init_db(app)
 init_login_manager(app)
 
 user = current_user
+
+##########
+"""
+app-routes - these handle page-specific logic and redirecting
+"""
+##########
 
 @app.route("/", methods=["GET","POST"])
 def index():
@@ -58,6 +70,33 @@ def index():
 
     return render_template("index.html", user=user, tickets=None)
 
+@app.route("/login", methods=["GET","POST"])
+def login():
+
+    if request.method == "POST":
+        email = request.form.get("email")
+        password = request.form.get("password")
+
+        staffData = try_load_table("staff", { "email" : email })
+        staffValid = validate_staff(staffData[0], password) if staffData != [] else False
+
+        if staffValid:
+            return redirect(url_for("tickets"))
+
+        return render_template("login.html", user=user, error="Invalid email or password")
+
+    return render_template("login.html", user=user)
+
+@app.route("/help")
+def help():
+    return render_template("help.html", user=user)
+
+##########
+"""
+login-required app-routes - these are pages that are accessed by ticket staff
+"""
+##########
+
 @app.route("/tickets", methods=["GET","POST"])
 @login_required
 def tickets():
@@ -78,11 +117,7 @@ def tickets():
 
     if ticketsData != None:
         return render_template("tickets.html", user=user, tickets=ticketsData)
-
-@app.route("/help")
-def help():
-    return render_template("help.html", user=user)
-
+    
 @app.route("/reply", methods=["GET","POST"])
 @login_required
 def reply():
@@ -115,7 +150,8 @@ def reply():
                              {"priority" : newPriority})
 
         if request.form.get("assigned") != None:
-            newAssigned = request.form.get("assigned")
+            assignedForm = request.form.get("assigned")
+            newAssigned = assignedForm if assignedForm != "None" else None ## have to do it this way, since its retrieved as a str
         
             try_update_table("tickets", 
                              {"id" : ticketID},
@@ -127,23 +163,6 @@ def reply():
 
     return render_template("reply.html", user=user, ticket=ticketData[0], comments=commentsData, staffList=staffData)
 
-@app.route("/login", methods=["GET","POST"])
-def login():
-
-    if request.method == "POST":
-        email = request.form.get("email")
-        password = request.form.get("password")
-
-        staffData = try_load_table("staff", { "email" : email })
-        staffValid = validate_staff(staffData[0], password) if staffData != [] else False
-
-        if staffValid:
-            return redirect(url_for("tickets"))
-
-        return render_template("login.html", user=user, error="Invalid email or password")
-
-    return render_template("login.html", user=user)
-
 @app.route("/logout")
 @login_required
 def logout():
@@ -152,4 +171,4 @@ def logout():
     return redirect(url_for("login"))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()

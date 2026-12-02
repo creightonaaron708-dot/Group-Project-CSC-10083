@@ -7,14 +7,14 @@
             <h1>Student Helpdesk</h1>
 
             {% if user.is_anonymous == False %}
-                <a id="login" href="{{ url_for('logout') }}" class="login-logout-btn">
+                <a id="logout" href="{{ url_for('logout') }}" class="login-logout-btn">
                     <span class="material-symbols-outlined">
                         person
                     </span>
                     Log out
                 </a>
             {% else %}
-                <a id="logout" href="{{ url_for('login') }}" class="login-logout-btn">
+                <a id="login" href="{{ url_for('login') }}" class="login-logout-btn">
                     <span class="material-symbols-outlined">
                         person
                     </span>
