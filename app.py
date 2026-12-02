@@ -5,7 +5,12 @@ from auth import init_login_manager, validate_staff
 import operator as op
 import json
 
-## Global variables, configs and inits ##
+##########
+"""
+Global variables, configurations and init functions
+"""
+##########
+
 app = Flask(__name__, instance_relative_config=True)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///main.db'
